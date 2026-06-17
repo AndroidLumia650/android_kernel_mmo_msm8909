@@ -143,7 +143,7 @@
 			reg = <0x28>;
 			qcom,nq-irq = <&msm_gpio 21 0x00>;
 			qcom,nq-ven = <&msm_gpio 20 0x00>;
-			qcom,nq-firm = <&msm_gpio 45 0x00>;
+			qcom,nq-firm = <&msm_gpio 22 0x00>;
 			qcom,clk-src = "BBCLK2";
 			interrupt-parent = <&msm_gpio>;
 			interrupts = <21 0>;

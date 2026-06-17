@@ -13,13 +13,26 @@
 
 &pm8909_chg {
 	status = "ok";
-	qcom,charging-disabled;
+	qcom,vddmax-mv = <4400>;
+	qcom,vddsafe-mv = <4400>;
+	qcom,vinmin-mv = <4500>;
+	qcom,cool-bat-mv = <4400>;
+	qcom,warm-bat-mv = <4200>;
+	qcom,ibatmax-ma = <1080>;
+	qcom,thermal-mitigation = <1440 720 450 180>;
+	qcom,tchg-mins = <512>;
+	qcom,disable-vbatdet-based-recharge;
 };
 
 &pm8909_bms {
 	status = "ok";
 	qcom,battery-data = <&mtp_batterydata>;
+	qcom,shutdown-soc-valid-limit = <20>;
+	qcom,v-cutoff-uv = <3400000>;
+	qcom,max-voltage-uv = <4400000>;
 	qcom,batt-aging-comp;
+	qcom,use-reported-soc;
+	qcom,resume-soc = <95>;
 };
 
 &spmi_bus {
