@@ -376,15 +376,15 @@
 	};
 	
 	//This phone ships with either one of these 2:
-	//st@1e {
-	//	compatible = "st,lis2ds";
-	//	reg = <0x1e>;
-	//	interrupt-parent = <&msm_gpio>;
-	//	interrupts = <96 0x2002>;
-	//	vdd-supply = <&pm8909_l17>;
-	//	vio-supply = <&pm8909_l6>;
-	//	st,drdy-int-pin = <2>;
-	//};
+	st@1e {
+		compatible = "st,lis2ds";
+		reg = <0x1e>;
+		interrupt-parent = <&msm_gpio>;
+		interrupts = <96 0x2002>;
+		vdd-supply = <&pm8909_l17>;
+		vio-supply = <&pm8909_l6>;
+		st,drdy-int-pin = <2>;
+	};
 
 	//kx122@1e { /* Kionix accelerometer */
 	//	compatible = "kionix,kx122";
