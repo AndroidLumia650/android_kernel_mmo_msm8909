@@ -409,6 +409,15 @@ config INPUT_KXTJ9
 	  To compile this driver as a module, choose M here: the module will
 	  be called kxtj9.
 
+config SENSORS_KX122
+	tristate "Kionix KX122 tri-axis accelerometer"
+	depends on I2C
+	help
+	  Say Y here to enable support for the KX122 tri-axis accelerometer
+
+	  To compile this driver as a module, choose M here: the module will
+	  be called kx122.
+
 config INPUT_KXTJ9_POLLED_MODE
 	bool "Enable polling mode support"
 	depends on INPUT_KXTJ9
@@ -835,5 +844,7 @@ config DOUBLE_TAP
 	depends on SENSORS_BMA2X2  && ( SENSORS_BMA2X2_ENABLE_INT1 || SENSORS_BMA2X2_ENABLE_INT2)
 	help
 	 If you say yes here, you get support Bosch double tap sensor function
+
+source "drivers/input/misc/lis2ds/Kconfig"
 
 endif
