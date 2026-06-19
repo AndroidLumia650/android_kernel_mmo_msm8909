@@ -19,7 +19,7 @@ qcom,bv-t3g-batterydata {
 	qcom,v-cutoff-uv = <3300000>;
 	qcom,chg-term-ua = <100000>;
 	qcom,batt-id-kohm = <200 1285>;
-	qcom,battery-type = "bv-t3g_2000mah";
+	qcom,battery-type = "BV-T3G-SDI";
 
 	qcom,fcc-temp-lut {
 		qcom,lut-col-legend = <(-20) 0 25 40 60>;
@@ -75,10 +75,8 @@ qcom,bv-t3g-batterydata {
 				<50 45 40 35 30>,
 				<25 20 16 13 11>,
 				<10 9 8 7 6>,
-				<5 4 3 2 1>,
-				<0>;
-		qcom,lut-data =
-			<1045 227 100 85 78>,
+				<5 4 3 2 1>;
+		qcom,lut-data = <1045 227 100 85 78>,
 			<1051 229 100 85 78>,
 			<1156 274 101 84 77>,
 			<1092 288 103 85 77>,
@@ -112,10 +110,10 @@ qcom,bv-t3g-batterydata {
 
 	qcom,ibat-acc-lut {
 		qcom,lut-col-legend = <(-20) 0 25>;
-		qcom,lut-row-legend = <0 250 500 1000>;
-		qcom,lut-data = <2066 2063 2063>,
+		qcom,lut-row-legend = <1000 500 250 0>;
+		qcom,lut-data = <406 1542 1995>,
+				<684 1894 2025 >,
 				<1087 2008 2034>,
-				<684 1894 2025>,
-				<406 1542 1995>;
+				<2066 2063 2063>;
 	};
 };

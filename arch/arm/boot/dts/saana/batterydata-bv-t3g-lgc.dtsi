@@ -19,7 +19,7 @@ qcom,bv-t3g-lgc-batterydata {
 	qcom,v-cutoff-uv = <3300000>;
 	qcom,chg-term-ua = <100000>;
 	qcom,batt-id-kohm = <1286 1600>;
-	qcom,battery-type = "bv-t3g-lgc_2000mah";
+	qcom,battery-type = "BV-T3G-LGC";
 
 	qcom,fcc-temp-lut {
 		qcom,lut-col-legend = <(-20) 0 25 40 60>;
@@ -75,8 +75,7 @@ qcom,bv-t3g-lgc-batterydata {
 				<50 45 40 35 30>,
 				<25 20 16 13 11>,
 				<10 9 8 7 6>,
-				<5 4 3 2 1>,
-				<0>;
+				<5 4 3 2 1>;
 		qcom,lut-data =  <1007 246 100 89 75>,
 		<1009 247 100 89 75>,
 		<1084 272 103 89 76>,

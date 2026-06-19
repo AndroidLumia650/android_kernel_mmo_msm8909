@@ -13,7 +13,7 @@
 
 #include "msm8909-msft-saana.dtsi"
 #include "../qcom/msm8909-pm8909.dtsi"
-#include "../qcom/msm8909-pm8909-mtp.dtsi"
+#include "msm8909-pm8909-mtp.dtsi"
 
 / {
     model = "Microsoft Lumia 650";

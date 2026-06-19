@@ -1597,20 +1597,6 @@
 			};
 		};
 
-		tpiu_seta_18 {
-			seta_18: seta {
-				mux {
-					pins = "gpio97";
-					function = "qdss_tracedata_a";
-				};
-				config {
-					pins = "gpio97";
-					drive-strength = <16>;
-					bias-disable;
-				};
-			};
-		};
-
 		tpiu_setb_1 {
 			setb_1: setb {
 				mux {
@@ -1971,36 +1957,7 @@
 				};
 			};
 		};
-
-		cross-conn-det {
-			cross_conn_det_act: lines_on {
-				mux {
-					pins = "gpio97";
-					function = "gpio";
-				};
-
-				config {
-					pins = "gpio97";
-					drive-strength = <8>;
-					output-low;
-					bias-pull-down;
-				};
-			};
-
-			cross_conn_det_sus: lines_off {
-				mux {
-					pins = "gpio97";
-					function = "gpio";
-				};
-
-				config {
-					pins = "gpio97";
-					drive-strength = <2>;
-					bias-pull-down;
-				};
-			};
-		};
-
+		
 		pmx_i2s_mclk {
 			label = "i2s_mclk";
 			i2s_mclk_active: i2s_mclk_active {
