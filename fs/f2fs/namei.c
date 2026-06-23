@@ -846,7 +846,7 @@ static int f2fs_rename(struct inode *old_dir, struct dentry *old_dentry,
 		}
 	}
 
-	if (flags & RENAME_WHITEOUT) {
+	if (flags & RENAME_WHITEOUT1) {
 		err = f2fs_create_whiteout(old_dir, &whiteout);
 		if (err)
 			goto out_dir;
@@ -1138,7 +1138,7 @@ static int f2fs_rename2(struct inode *old_dir, struct dentry *old_dentry,
 {
 	int err;
 
-	if (flags & ~(RENAME_NOREPLACE | RENAME_EXCHANGE | RENAME_WHITEOUT))
+	if (flags & ~(RENAME_NOREPLACE1 | RENAME_EXCHANGE1 | RENAME_WHITEOUT1))
 		return -EINVAL;
 
 	err = fscrypt_prepare_rename(old_dir, old_dentry, new_dir, new_dentry,
@@ -1146,13 +1146,13 @@ static int f2fs_rename2(struct inode *old_dir, struct dentry *old_dentry,
 	if (err)
 		return err;
 
-	if (flags & RENAME_EXCHANGE) {
+	if (flags & RENAME_EXCHANGE1) {
 		return f2fs_cross_rename(old_dir, old_dentry,
 					 new_dir, new_dentry);
 	}
 	/*
 	 * VFS has already handled the new dentry existence case,
-	 * here, we just deal with "RENAME_NOREPLACE" as regular rename.
+	 * here, we just deal with "RENAME_NOREPLACE1" as regular rename.
 	 */
 	return f2fs_rename(old_dir, old_dentry, new_dir, new_dentry, flags);
 }

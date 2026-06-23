@@ -37,6 +37,6 @@ function! FunctionGraphFoldText()
 endfunction
 
 setlocal foldexpr=FunctionGraphFoldExpr(v:lnum)
-setlocal foldtext=FunctionGraphFoldText()
+setlocal fnewtext=FunctionGraphFoldText()
 setlocal foldcolumn=12
 setlocal foldmethod=expr

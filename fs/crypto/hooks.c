@@ -85,7 +85,7 @@ int __fscrypt_prepare_rename(struct inode *old_dir, struct dentry *old_dentry,
 						   d_inode(old_dentry)))
 			return -EPERM;
 
-		if ((flags & RENAME_EXCHANGE) &&
+		if ((flags & RENAME_EXCHANGE1) &&
 		    IS_ENCRYPTED(old_dir) &&
 		    !fscrypt_has_permitted_context(old_dir,
 						   d_inode(new_dentry)))

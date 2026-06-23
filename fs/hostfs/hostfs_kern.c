@@ -746,7 +746,7 @@ static int hostfs_rename2(struct inode *old_dir, struct dentry *old_dentry,
 	char *old_name, *new_name;
 	int err;
 
-	if (flags & ~(RENAME_NOREPLACE | RENAME_EXCHANGE))
+	if (flags & ~(RENAME_NOREPLACE1 | RENAME_EXCHANGE1))
 		return -EINVAL;
 
 	old_name = dentry_name(old_dentry);

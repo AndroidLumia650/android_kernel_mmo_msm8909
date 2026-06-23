@@ -1669,7 +1669,7 @@ cifs_rename2(struct inode *source_dir, struct dentry *source_dentry,
 	unsigned int xid;
 	int rc, tmprc;
 
-	if (flags & ~RENAME_NOREPLACE)
+	if (flags & ~RENAME_NOREPLACE1)
 		return -EINVAL;
 
 	cifs_sb = CIFS_SB(source_dir->i_sb);
@@ -1702,7 +1702,7 @@ cifs_rename2(struct inode *source_dir, struct dentry *source_dentry,
 	/*
 	 * No-replace is the natural behavior for CIFS, so skip unlink hacks.
 	 */
-	if (flags & RENAME_NOREPLACE)
+	if (flags & RENAME_NOREPLACE1)
 		goto cifs_rename_exit;
 
 	if (rc == -EEXIST && tcon->unix_ext) {

@@ -3535,7 +3535,7 @@ static int ext4_rename(struct inode *old_dir, struct dentry *old_dentry,
 
 	credits = (2 * EXT4_DATA_TRANS_BLOCKS(old.dir->i_sb) +
 		   EXT4_INDEX_EXTRA_TRANS_BLOCKS + 2);
-	if (!(flags & RENAME_WHITEOUT)) {
+	if (!(flags & RENAME_WHITEOUT1)) {
 		handle = ext4_journal_start(old.dir, EXT4_HT_DIR, credits);
 		if (IS_ERR(handle)) {
 			retval = PTR_ERR(handle);
@@ -3715,7 +3715,7 @@ static int ext4_cross_rename(struct inode *old_dir, struct dentry *old_dentry,
 		goto end_rename;
 	}
 
-	/* RENAME_EXCHANGE case: old *and* new must both exist */
+	/* RENAME_EXCHANGE1 case: old *and* new must both exist */
 	if (!new.bh || le32_to_cpu(new.de->inode) != new.inode->i_ino)
 		goto end_rename;
 
@@ -3803,10 +3803,10 @@ static int ext4_rename2(struct inode *old_dir, struct dentry *old_dentry,
 			struct inode *new_dir, struct dentry *new_dentry,
 			unsigned int flags)
 {
-	if (flags & ~(RENAME_NOREPLACE | RENAME_EXCHANGE | RENAME_WHITEOUT))
+	if (flags & ~(RENAME_NOREPLACE1 | RENAME_EXCHANGE1 | RENAME_WHITEOUT1))
 		return -EINVAL;
 
-	if (flags & RENAME_EXCHANGE) {
+	if (flags & RENAME_EXCHANGE1) {
 		return ext4_cross_rename(old_dir, old_dentry,
 					 new_dir, new_dentry);
 	}

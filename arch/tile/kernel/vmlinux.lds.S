@@ -50,7 +50,7 @@ SECTIONS
     *(.hottext*)
     TEXT_TEXT
     *(.text.*)
-    *(.coldtext*)
+    *(.cnewtext*)
     *(.fixup)
     *(.gnu.warning)
   } :text =0

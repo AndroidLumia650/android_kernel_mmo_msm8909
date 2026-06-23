@@ -831,7 +831,7 @@ static int fuse_rename_common(struct inode *olddir, struct dentry *oldent,
 		fuse_invalidate_attr(oldent->d_inode);
 		fuse_update_ctime(oldent->d_inode);
 
-		if (flags & RENAME_EXCHANGE) {
+		if (flags & RENAME_EXCHANGE1) {
 			fuse_invalidate_attr(newent->d_inode);
 			fuse_update_ctime(newent->d_inode);
 		}
@@ -841,7 +841,7 @@ static int fuse_rename_common(struct inode *olddir, struct dentry *oldent,
 			fuse_invalidate_attr(newdir);
 
 		/* newent will end up negative */
-		if (!(flags & RENAME_EXCHANGE) && newent->d_inode) {
+		if (!(flags & RENAME_EXCHANGE1) && newent->d_inode) {
 			fuse_invalidate_attr(newent->d_inode);
 			fuse_invalidate_entry_cache(newent);
 			fuse_update_ctime(newent->d_inode);
@@ -867,7 +867,7 @@ static int fuse_rename2(struct inode *olddir, struct dentry *oldent,
 	struct fuse_conn *fc = get_fuse_conn(olddir);
 	int err;
 
-	if (flags & ~(RENAME_NOREPLACE | RENAME_EXCHANGE))
+	if (flags & ~(RENAME_NOREPLACE1 | RENAME_EXCHANGE1))
 		return -EINVAL;
 
 	if (flags) {

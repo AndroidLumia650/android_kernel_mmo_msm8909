@@ -4191,7 +4191,7 @@ int vfs_rename2(struct vfsmount *mnt,
 	} else {
 		new_is_dir = d_is_dir(new_dentry);
 
-		if (!(flags & RENAME_EXCHANGE))
+		if (!(flags & RENAME_EXCHANGE1))
 			error = may_delete(mnt, new_dir, new_dentry, is_dir);
 		else
 			error = may_delete(mnt, new_dir, new_dentry, new_is_dir);
@@ -4215,7 +4215,7 @@ int vfs_rename2(struct vfsmount *mnt,
 			if (error)
 				return error;
 		}
-		if ((flags & RENAME_EXCHANGE) && new_is_dir) {
+		if ((flags & RENAME_EXCHANGE1) && new_is_dir) {
 			error = inode_permission2(mnt, target, MAY_WRITE);
 			if (error)
 				return error;
@@ -4229,7 +4229,7 @@ int vfs_rename2(struct vfsmount *mnt,
 
 	take_dentry_name_snapshot(&old_name, old_dentry);
 	dget(new_dentry);
-	if (!is_dir || (flags & RENAME_EXCHANGE))
+	if (!is_dir || (flags & RENAME_EXCHANGE1))
 		lock_two_nondirectories(source, target);
 	else if (target)
 		mutex_lock(&target->i_mutex);
@@ -4242,11 +4242,11 @@ int vfs_rename2(struct vfsmount *mnt,
 		error = -EMLINK;
 		if (is_dir && !new_is_dir && new_dir->i_nlink >= max_links)
 			goto out;
-		if ((flags & RENAME_EXCHANGE) && !is_dir && new_is_dir &&
+		if ((flags & RENAME_EXCHANGE1) && !is_dir && new_is_dir &&
 		    old_dir->i_nlink >= max_links)
 			goto out;
 	}
-	if (is_dir && !(flags & RENAME_EXCHANGE) && target)
+	if (is_dir && !(flags & RENAME_EXCHANGE1) && target)
 		shrink_dcache_parent(new_dentry);
 	if (!is_dir) {
 		error = try_break_deleg(source, delegated_inode);
@@ -4269,28 +4269,28 @@ int vfs_rename2(struct vfsmount *mnt,
 	if (error)
 		goto out;
 
-	if (!(flags & RENAME_EXCHANGE) && target) {
+	if (!(flags & RENAME_EXCHANGE1) && target) {
 		if (is_dir)
 			target->i_flags |= S_DEAD;
 		dont_mount(new_dentry);
 		detach_mounts(new_dentry);
 	}
 	if (!(old_dir->i_sb->s_type->fs_flags & FS_RENAME_DOES_D_MOVE)) {
-		if (!(flags & RENAME_EXCHANGE))
+		if (!(flags & RENAME_EXCHANGE1))
 			d_move(old_dentry, new_dentry);
 		else
 			d_exchange(old_dentry, new_dentry);
 	}
 out:
-	if (!is_dir || (flags & RENAME_EXCHANGE))
+	if (!is_dir || (flags & RENAME_EXCHANGE1))
 		unlock_two_nondirectories(source, target);
 	else if (target)
 		mutex_unlock(&target->i_mutex);
 	dput(new_dentry);
 	if (!error) {
 		fsnotify_move(old_dir, new_dir, old_name.name, is_dir,
-			      !(flags & RENAME_EXCHANGE) ? target : NULL, old_dentry);
-		if (flags & RENAME_EXCHANGE) {
+			      !(flags & RENAME_EXCHANGE1) ? target : NULL, old_dentry);
+		if (flags & RENAME_EXCHANGE1) {
 			fsnotify_move(new_dir, old_dir, old_dentry->d_name.name,
 				      new_is_dir, NULL, new_dentry);
 		}
@@ -4323,14 +4323,14 @@ SYSCALL_DEFINE5(renameat2, int, olddfd, const char __user *, oldname,
 	bool should_retry = false;
 	int error;
 
-	if (flags & ~(RENAME_NOREPLACE | RENAME_EXCHANGE | RENAME_WHITEOUT))
+	if (flags & ~(RENAME_NOREPLACE1 | RENAME_EXCHANGE1 | RENAME_WHITEOUT1))
 		return -EINVAL;
 
-	if ((flags & (RENAME_NOREPLACE | RENAME_WHITEOUT)) &&
-	    (flags & RENAME_EXCHANGE))
+	if ((flags & (RENAME_NOREPLACE1 | RENAME_WHITEOUT1)) &&
+	    (flags & RENAME_EXCHANGE1))
 		return -EINVAL;
 
-	if ((flags & RENAME_WHITEOUT) && !capable(CAP_MKNOD))
+	if ((flags & RENAME_WHITEOUT1) && !capable(CAP_MKNOD))
 		return -EPERM;
 
 retry:
@@ -4356,7 +4356,7 @@ retry:
 		goto exit2;
 
 	new_dir = newnd.path.dentry;
-	if (flags & RENAME_NOREPLACE)
+	if (flags & RENAME_NOREPLACE1)
 		error = -EEXIST;
 	if (newnd.last_type != LAST_NORM)
 		goto exit2;
@@ -4367,7 +4367,7 @@ retry:
 
 	oldnd.flags &= ~LOOKUP_PARENT;
 	newnd.flags &= ~LOOKUP_PARENT;
-	if (!(flags & RENAME_EXCHANGE))
+	if (!(flags & RENAME_EXCHANGE1))
 		newnd.flags |= LOOKUP_RENAME_TARGET;
 
 retry_deleg:
@@ -4386,9 +4386,9 @@ retry_deleg:
 	if (IS_ERR(new_dentry))
 		goto exit4;
 	error = -EEXIST;
-	if ((flags & RENAME_NOREPLACE) && d_is_positive(new_dentry))
+	if ((flags & RENAME_NOREPLACE1) && d_is_positive(new_dentry))
 		goto exit5;
-	if (flags & RENAME_EXCHANGE) {
+	if (flags & RENAME_EXCHANGE1) {
 		error = -ENOENT;
 		if (d_is_negative(new_dentry))
 			goto exit5;
@@ -4404,7 +4404,7 @@ retry_deleg:
 		error = -ENOTDIR;
 		if (oldnd.last.name[oldnd.last.len])
 			goto exit5;
-		if (!(flags & RENAME_EXCHANGE) && newnd.last.name[newnd.last.len])
+		if (!(flags & RENAME_EXCHANGE1) && newnd.last.name[newnd.last.len])
 			goto exit5;
 	}
 	/* source should not be ancestor of target */
@@ -4412,7 +4412,7 @@ retry_deleg:
 	if (old_dentry == trap)
 		goto exit5;
 	/* target should not be an ancestor of source */
-	if (!(flags & RENAME_EXCHANGE))
+	if (!(flags & RENAME_EXCHANGE1))
 		error = -ENOTEMPTY;
 	if (new_dentry == trap)
 		goto exit5;

@@ -104,7 +104,7 @@ static inline int fscrypt_prepare_link(struct dentry *old_dentry,
  * @old_dentry: dentry for source file
  * @new_dir: target directory
  * @new_dentry: dentry for target location (may be negative unless exchanging)
- * @flags: rename flags (we care at least about %RENAME_EXCHANGE)
+ * @flags: rename flags (we care at least about %RENAME_EXCHANGE1)
  *
  * Prepare for ->rename() where the source and/or target directories may be
  * encrypted.  A new link can only be added to an encrypted directory if the

@@ -261,7 +261,7 @@ static struct dentry *ovl_clear_empty(struct dentry *dentry,
 	if (err)
 		goto out_cleanup;
 
-	err = ovl_do_rename(wdir, opaquedir, udir, upper, RENAME_EXCHANGE);
+	err = ovl_do_rename(wdir, opaquedir, udir, upper, RENAME_EXCHANGE1);
 	if (err)
 		goto out_cleanup;
 
@@ -347,7 +347,7 @@ static int ovl_create_over_whiteout(struct dentry *dentry, struct inode *inode,
 			goto out_cleanup;
 
 		err = ovl_do_rename(wdir, newdentry, udir, upper,
-				    RENAME_EXCHANGE);
+				    RENAME_EXCHANGE1);
 		if (err)
 			goto out_cleanup;
 
@@ -537,7 +537,7 @@ static int ovl_remove_and_whiteout(struct dentry *dentry, bool is_dir)
 		goto out_dput_upper;
 
 	if (d_is_dir(upper))
-		flags = RENAME_EXCHANGE;
+		flags = RENAME_EXCHANGE1;
 
 	err = ovl_do_rename(wdir, whiteout, udir, upper, flags);
 	if (err)
@@ -687,7 +687,7 @@ static int ovl_rename2(struct inode *olddir, struct dentry *old,
 	bool new_opaque;
 	bool new_create = false;
 	bool cleanup_whiteout = false;
-	bool overwrite = !(flags & RENAME_EXCHANGE);
+	bool overwrite = !(flags & RENAME_EXCHANGE1);
 	bool is_dir = S_ISDIR(old->d_inode->i_mode);
 	bool new_is_dir = false;
 	struct dentry *opaquedir = NULL;
@@ -695,10 +695,10 @@ static int ovl_rename2(struct inode *olddir, struct dentry *old,
 	struct cred *override_cred = NULL;
 
 	err = -EINVAL;
-	if (flags & ~(RENAME_EXCHANGE | RENAME_NOREPLACE))
+	if (flags & ~(RENAME_EXCHANGE1 | RENAME_NOREPLACE1))
 		goto out;
 
-	flags &= ~RENAME_NOREPLACE;
+	flags &= ~RENAME_NOREPLACE1;
 
 	err = ovl_check_sticky(old);
 	if (err)
@@ -795,13 +795,13 @@ static int ovl_rename2(struct inode *olddir, struct dentry *old,
 		if (old_opaque) {
 			if (new->d_inode || !new_opaque) {
 				/* Whiteout source */
-				flags |= RENAME_WHITEOUT;
+				flags |= RENAME_WHITEOUT1;
 			} else {
 				/* Switch whiteouts */
-				flags |= RENAME_EXCHANGE;
+				flags |= RENAME_EXCHANGE1;
 			}
 		} else if (is_dir && !new->d_inode && new_opaque) {
-			flags |= RENAME_EXCHANGE;
+			flags |= RENAME_EXCHANGE1;
 			cleanup_whiteout = true;
 		}
 	}
@@ -856,7 +856,7 @@ static int ovl_rename2(struct inode *olddir, struct dentry *old,
 				    flags);
 	} else {
 		/* No debug for the plain case */
-		BUG_ON(flags & ~RENAME_EXCHANGE);
+		BUG_ON(flags & ~RENAME_EXCHANGE1);
 		err = vfs_rename(old_upperdir->d_inode, olddentry,
 				 new_upperdir->d_inode, newdentry,
 				 NULL, flags);
